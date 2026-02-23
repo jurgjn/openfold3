@@ -133,6 +133,9 @@ WORKDIR /opt/openfold3
 RUN uv pip install --group=test
 RUN uv pip install --no-deps --editable .
 
+# Store params, Biotite CCD etc in the container..
+RUN setup_openfold
+
 # Build the affinity image
 FROM devel AS affinity
 

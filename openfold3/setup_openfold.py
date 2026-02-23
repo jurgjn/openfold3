@@ -57,9 +57,10 @@ def setup_openfold_cache() -> tuple[Path, Path]:
     logger.info("Setting up OpenFold cache directory...")
 
     default_cache = Path.home() / ".openfold3"
-    user_input = input(
-        f"Please specify the OpenFold cache directory (default: {default_cache}): "
-    ).strip()
+    user_input = False
+    #user_input = input(
+    #    f"Please specify the OpenFold cache directory (default: {default_cache}): "
+    #).strip()
 
     # Use user input if provided, otherwise use default
     if user_input:
@@ -138,10 +139,11 @@ def setup_param_directory(
     else:
         # First time setup
         logger.info("Downloading OpenFold3 parameters...")
-        user_input = input(
-            "Please specify the directory for parameter download "
-            f"(default: {openfold_cache}): "
-        ).strip()
+        user_input = False
+        #user_input = input(
+        #    "Please specify the directory for parameter download "
+        #    f"(default: {openfold_cache}): "
+        #).strip()
 
         # Use user input if provided, otherwise use default (the cache directory)
         if user_input:
